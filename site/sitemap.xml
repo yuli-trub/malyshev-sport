@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Только страницы, открытые для индексации. Политика и согласие намеренно
+     закрыты мета-тегом noindex: в карте их быть не должно, иначе поисковик
+     видит противоречие — карта зовёт, страница запрещает. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://malyshevsport.ru/</loc>
+    <lastmod>2026-10-14</lastmod>
+    <priority>1.0</priority>
+  </url>
+</urlset>

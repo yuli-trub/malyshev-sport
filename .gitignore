@@ -1,0 +1,9 @@
+# Only the site code is published; client materials, source photos and notes stay local.
+publish/
+site/data/config.php
+site/data/*.csv
+site/data/throttle.json
+.DS_Store
+.env*
+*.pem
+node_modules/

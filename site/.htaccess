@@ -1,0 +1,31 @@
+# Перенаправления. Хостинг терпит TLS на своём прокси и сообщает протокол
+# заголовком X-Forwarded-Proto — на него и смотрим, %{HTTPS} держим как запасной.
+RewriteEngine On
+
+# www сводим к основному адресу: иначе для поисковиков это два разных сайта
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+# всё остальное — на https
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https [NC]
+RewriteCond %{HTTPS} !=on [NC]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# Своя страница вместо стандартной ошибки хостинга
+ErrorDocument 404 /404.html
+
+# /index.html — это та же главная. Без склейки поисковик видит два адреса
+# с одинаковым содержимым и сам решает, какой показывать.
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^index\.html$ https://%{HTTP_HOST}/ [R=301,L]
+
+# Браузер не должен скачивать шрифты и фотографии при каждом заходе.
+# Стилям и скрипту срок короткий: их мы правим чаще, чем картинки.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType font/woff2        "access plus 1 year"
+  ExpiresByType image/jpeg        "access plus 30 days"
+  ExpiresByType image/svg+xml     "access plus 30 days"
+  ExpiresByType text/css          "access plus 1 day"
+  ExpiresByType application/javascript "access plus 1 day"
+</IfModule>
